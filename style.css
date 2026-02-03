@@ -1,0 +1,232 @@
+/* normalizacion: */
+* {
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box; /*Esto mantiene el ancho y el alto a pesar del padding y border*/
+    font-family: 'Roboto Mono', monospace;
+    list-style: none; /*Elimina la lista default*/
+    text-decoration: none; /*Esto elimina el subrayado de los links*/
+    color: white;
+}
+
+body {
+    background: linear-gradient(#19092b 0%, #8556a6 25%, #b7b49b50 50%,  #a7d3a5 75%, #6bb667 100%);
+
+}
+
+
+/* NAVBAR */
+header {
+    position: fixed;/*Esto hace q el header quede fijo en la parte superior*/
+    right: 0;
+    top: o;
+    z-index: 100;
+    width: 100%;
+    display: flex; /*Esto hara q los elementos se pongan en linea*/
+    align-items: center; /*Centra verticalmente*/
+    justify-content: space-between; /*que los elementos se separen*/
+    padding: 15px 3%;
+    background-color:  #6bb667;
+}
+
+.logo{
+    font-size: large;
+    font-weight: bolder;
+}
+
+.navlist {
+    display: flex; /*pone la lista en la misma linea*/
+
+}
+
+.navlist a {
+    margin-left: 60px; /*Esto es para separar elementos*/
+    font-size: 15px;
+    font-weight: 600;
+    border-bottom: solid 2px transparent; /*este es un subrayado transparente*/
+    transition: all .5s ease; /*Caracteristicas para animar este elemento*/
+}
+
+.navlist a:hover {
+    border-bottom: solid 2px white;
+}
+
+/* --------------------------------------------------- */
+
+/* HERO SECTION */
+.hero {
+  display: grid;
+  place-items: center;   /* centra contenido */
+  height: 100vh;
+
+  background-image: url("assets/ChatGPT\ Image\ 1\ feb\ 2026\,\ 23_27_05.png");
+  background-size: cover;
+  background-position: center;
+
+  position: relative;
+}
+
+.hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.45);
+}
+
+.hero-content {
+  position: relative;
+  text-align: center;
+  color: white;
+  max-width: 800px;
+  padding: 20px;
+
+  display: grid;
+  gap: 20px;
+
+  font-size: larger;
+}
+
+.hero-buttons {
+  display: grid;
+  grid-auto-flow: column;
+  gap: 15px;
+  justify-content: center;
+}
+
+.btn {
+  padding: 14px 28px;
+  border-radius: 30px;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+.primary {
+  background: #8556a6;
+  color: white;
+  transition: all .5s ease ;
+  border: 2px solid transparent;
+}
+
+.primary:hover {
+    background-color: transparent;
+    border: 2px solid white;
+    transform: scale(102%);
+}
+
+
+.secondary {
+    border: 2px solid white;
+    color: white;
+    transition: all .5s ease ;
+}
+
+.secondary:hover {
+    border: 2px solid transparent;
+    background-color: #8556a6;
+    color: white;
+        transform: scale(102%);
+}
+
+@media (max-width: 768px) {
+  .hero-content h1 {
+    font-size: 2rem;
+  }
+
+  .hero-buttons {
+    grid-auto-flow: row;
+  }
+}
+
+
+
+/* --------------------------------------------- */
+
+
+/* Productos */
+
+#productos{
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    min-height: 100vh;
+}
+
+/* Productos del mes */
+
+#productodelmes {
+    background-color: #19092b;
+    height: 80%;
+    width: 60%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Cartas */
+
+#ofertas{
+    width: 100%;
+    min-height: 100vh;
+    padding: 30px;
+}
+
+#mitadCartas {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: repeat(2, 1fr);
+    gap: 20px;
+    height: 100%;
+}
+
+.carta {
+    background-color: rebeccapurple;
+    height: 300px;
+    width: 250px;
+    padding-top: 0;
+    padding: 10px;
+
+    display: grid;
+    place-items: center;
+
+    border-radius: 10px;
+    
+    box-shadow: 0px 10px 25px #8556a6;
+    transition: all .3s ease;
+}
+
+.carta:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 20px 40px #5c3c74;
+}
+
+/* Cartas Responsive */
+
+
+@media (max-width: 1024px) {
+    .cards-section {
+    width: 100%;
+    }
+
+  .cards-grid {
+    grid-template-columns: repeat(2, 1fr);
+    grid-template-rows: auto;
+    }
+}
+
+@media (max-width: 750px) {
+    #productos{
+        grid-template-columns: auto;
+    }
+
+    .cards-grid {
+    grid-template-columns: 1fr;
+    }
+}
+
+.img-carta {
+    padding-bottom: 0;
+    margin-top: 0;
+    width: 80%;
+    height: 80%;
+    text-align: center;
+    align-items: center;
+}
+/* -------------------------------------- */
